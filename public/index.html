@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PingBus — Realtime HTTP Pub-Sub Notification Server</title>
+  <link rel="stylesheet" href="/kits.css">
+</head>
+<body data-kit="radial">
+  <header class="app-header">
+    <h1>PingBus</h1>
+    <span class="app-sub">Realtime HTTP Pub-Sub Notification Server</span>
+  </header>
+  <div id="panel-topics" class="panel"></div>
+  <script src="/kits.js"></script>
+  <script src="/skins.js"></script>
+  <script src="/mirror.js"></script>
+  <script>
+    (async function bootUi() {
+      const res = await fetch('/api/doors').then(r => r.json());
+      const doors = Object.fromEntries((res.doors || []).map(d => [d.name, d]));
+      window.MirrorKit.mountMirror(document.getElementById('panel-topics'), {
+        namespace: 'topics',
+        doors,
+        skin: 'tree',
+        skins: window.MirrorSkins,
+        kit: 'radial',
+        kits: window.MirrorKits,
+      });
+    })();
+  </script>
+</body>
+</html>
